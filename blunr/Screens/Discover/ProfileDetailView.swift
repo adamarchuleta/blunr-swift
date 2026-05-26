@@ -20,10 +20,14 @@ struct ProfileDetailView: View {
                     hero
 
                     VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .center, spacing: 12) {
+                        HStack(alignment: .top, spacing: 12) {
                             Text("\(profile.firstNameOrFallback), \(profile.age)")
                                 .font(BlunrTheme.displayFont(36))
                                 .foregroundStyle(BlunrTheme.textPrimary)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.72)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .layoutPriority(1)
 
                             PremiumBadge(status: profile.subscriptionStatus)
                         }
@@ -31,6 +35,9 @@ struct ProfileDetailView: View {
                         Text(profile.displayLocation)
                             .font(BlunrTheme.bodyFont(15, weight: .medium))
                             .foregroundStyle(BlunrTheme.textMuted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .truncationMode(.tail)
 
                         Text(profile.bio)
                             .font(BlunrTheme.bodyFont(16))
@@ -57,6 +64,7 @@ struct ProfileDetailView: View {
                             )
 
                             PrimaryButton(title: L10n.CTA.sendIntent, isLoading: appState.isBusy) {
+                                Keyboard.dismiss()
                                 Task {
                                     await appState.sendIntent(to: profile, message: note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : note)
                                     dismiss()
@@ -94,7 +102,9 @@ struct ProfileDetailView: View {
                 }
                 .padding(24)
             }
+            .interactiveKeyboardDismissal()
         }
+        .dismissKeyboardOnBackgroundTap()
         .sheet(isPresented: $isShowingReportSheet) {
             ReportUserSheet(reportedUser: profile, matchID: nil, intentID: nil)
                 .environmentObject(appState)
@@ -116,19 +126,61 @@ struct ProfileDetailView: View {
     }
 
     private var hero: some View {
-        TabView {
-            if profile.photoItems.isEmpty {
-                PhotoPickerTile(photo: nil) {}
-                    .frame(height: 380)
-            } else {
-                ForEach(profile.photoItems) { photo in
-                    PhotoPickerTile(photo: photo) {}
-                        .frame(height: 380)
+        ZStack(alignment: .bottomLeading) {
+            TabView {
+                if profile.photoItems.isEmpty {
+                    PhotoPickerTile(photo: nil, height: 452)
+                } else {
+                    ForEach(profile.photoItems) { photo in
+                        PhotoPickerTile(photo: photo, height: 452)
+                    }
                 }
             }
+            .frame(height: 452)
+            .tabViewStyle(.page(indexDisplayMode: .automatic))
+
+            LinearGradient(
+                colors: [
+                    Color.black.opacity(0),
+                    Color.black.opacity(0.1),
+                    Color.black.opacity(0.48),
+                    Color.black.opacity(0.76)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .allowsHitTesting(false)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
+                    Text("\(profile.firstNameOrFallback), \(profile.age)")
+                        .font(BlunrTheme.displayFont(34))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
+
+                    PremiumBadge(status: profile.subscriptionStatus)
+                }
+
+                Text(profile.displayLocation)
+                    .font(BlunrTheme.bodyFont(14, weight: .semibold))
+                    .foregroundStyle(Color.white.opacity(0.84))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .truncationMode(.tail)
+
+                Text(profile.bio)
+                    .font(BlunrTheme.bodyFont(15))
+                    .foregroundStyle(Color.white.opacity(0.94))
+                    .lineLimit(3)
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 20)
+            .padding(.top, 40)
         }
-        .frame(height: 380)
-        .tabViewStyle(.page(indexDisplayMode: .automatic))
     }
 
     private func blockProfile() async {

@@ -3,44 +3,55 @@ import SwiftUI
 struct PhotoPickerTile: View {
     var photo: PhotoItem?
     var isHighlighted = false
-    var action: () -> Void
+    var height: CGFloat = 152
+    var action: (() -> Void)? = nil
 
     var body: some View {
-        Button(action: action) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: tileColors,
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-
-                photoContent
-            }
-            .frame(height: 152)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .stroke(isHighlighted ? BlunrTheme.blush.opacity(0.95) : Color.white.opacity(0.12), lineWidth: isHighlighted ? 1.6 : 1)
-            )
-            .overlay(alignment: .topTrailing) {
-                if isHighlighted, photo != nil {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(9)
-                        .background(Circle().fill(BlunrTheme.primaryGradient))
-                        .padding(10)
-                        .transition(.scale.combined(with: .opacity))
+        Group {
+            if let action {
+                Button(action: action) {
+                    tileBody
                 }
+                .buttonStyle(.plain)
+            } else {
+                tileBody
             }
-            .scaleEffect(isHighlighted ? 1.03 : 1)
-            .shadow(color: isHighlighted ? BlunrTheme.rubyBright.opacity(0.3) : .clear, radius: 18, y: 12)
         }
-        .buttonStyle(.plain)
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: isHighlighted)
+    }
+
+    private var tileBody: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: tileColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+
+            photoContent
+        }
+        .frame(height: height)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(isHighlighted ? BlunrTheme.blush.opacity(0.95) : Color.white.opacity(0.12), lineWidth: isHighlighted ? 1.6 : 1)
+        )
+        .overlay(alignment: .topTrailing) {
+            if isHighlighted, photo != nil {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(.white)
+                    .padding(9)
+                    .background(Circle().fill(BlunrTheme.primaryGradient))
+                    .padding(10)
+                    .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .scaleEffect(isHighlighted ? 1.03 : 1)
+        .shadow(color: isHighlighted ? BlunrTheme.rubyBright.opacity(0.3) : .clear, radius: 18, y: 12)
     }
 
     private var tileColors: [Color] {

@@ -15,6 +15,7 @@ struct MatchRecord: Identifiable, Codable {
     var status: MatchStatus = .active
     var otherProfile: UserProfile?
     var lastMessageBody: String? = nil
+    var lastMessageMediaKind: ChatMediaKind? = nil
     var lastMessageAt: String? = nil
     var messageCount: Int = 0
 
@@ -27,6 +28,7 @@ struct MatchRecord: Identifiable, Codable {
         status: MatchStatus = .active,
         otherProfile: UserProfile? = nil,
         lastMessageBody: String? = nil,
+        lastMessageMediaKind: ChatMediaKind? = nil,
         lastMessageAt: String? = nil,
         messageCount: Int = 0
     ) {
@@ -38,6 +40,7 @@ struct MatchRecord: Identifiable, Codable {
         self.status = status
         self.otherProfile = otherProfile
         self.lastMessageBody = lastMessageBody
+        self.lastMessageMediaKind = lastMessageMediaKind
         self.lastMessageAt = lastMessageAt
         self.messageCount = messageCount
     }
@@ -51,6 +54,7 @@ struct MatchRecord: Identifiable, Codable {
         case status
         case otherProfile
         case lastMessageBody
+        case lastMessageMediaKind
         case lastMessageAt
         case messageCount
     }
@@ -65,6 +69,7 @@ struct MatchRecord: Identifiable, Codable {
         status = try container.decodeIfPresent(MatchStatus.self, forKey: .status) ?? .active
         otherProfile = try container.decodeIfPresent(UserProfile.self, forKey: .otherProfile)
         lastMessageBody = try container.decodeIfPresent(String.self, forKey: .lastMessageBody)
+        lastMessageMediaKind = try container.decodeIfPresent(ChatMediaKind.self, forKey: .lastMessageMediaKind)
         lastMessageAt = try container.decodeIfPresent(String.self, forKey: .lastMessageAt)
         messageCount = try container.decodeIfPresent(Int.self, forKey: .messageCount) ?? 0
     }

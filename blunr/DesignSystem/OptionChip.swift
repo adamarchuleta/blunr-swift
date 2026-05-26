@@ -19,6 +19,7 @@ struct OptionChip: View {
 
     var body: some View {
         Button {
+            Keyboard.dismiss()
             Haptics.selection()
             action()
         } label: {

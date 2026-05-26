@@ -23,10 +23,14 @@ struct IntentDetailView: View {
                             .font(BlunrTheme.displayFont(34))
                             .foregroundStyle(BlunrTheme.textPrimary)
 
-                        HStack(alignment: .center, spacing: 10) {
+                        HStack(alignment: .top, spacing: 10) {
                             Text("\(intent.senderProfile?.firstNameOrFallback ?? "Member"), \(intent.senderProfile?.age ?? 0)")
                                 .font(BlunrTheme.bodyFont(18, weight: .semibold))
                                 .foregroundStyle(BlunrTheme.textPrimary)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.8)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .layoutPriority(1)
 
                             if let senderProfile = intent.senderProfile {
                                 PremiumBadge(status: senderProfile.subscriptionStatus)
@@ -127,20 +131,64 @@ struct IntentDetailView: View {
     }
 
     private var hero: some View {
-        TabView {
-            let photos = intent.senderProfile?.photoItems ?? []
-            if photos.isEmpty {
-                PhotoPickerTile(photo: nil) {}
-                    .frame(height: 360)
-            } else {
-                ForEach(photos) { photo in
-                    PhotoPickerTile(photo: photo) {}
-                        .frame(height: 360)
+        ZStack(alignment: .bottomLeading) {
+            TabView {
+                let photos = intent.senderProfile?.photoItems ?? []
+                if photos.isEmpty {
+                    PhotoPickerTile(photo: nil, height: 452)
+                } else {
+                    ForEach(photos) { photo in
+                        PhotoPickerTile(photo: photo, height: 452)
+                    }
                 }
             }
+            .frame(height: 452)
+            .tabViewStyle(.page(indexDisplayMode: .automatic))
+
+            LinearGradient(
+                colors: [
+                    Color.black.opacity(0),
+                    Color.black.opacity(0.1),
+                    Color.black.opacity(0.48),
+                    Color.black.opacity(0.76)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .allowsHitTesting(false)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
+                    Text("\(intent.senderProfile?.firstNameOrFallback ?? "Member"), \(intent.senderProfile?.age ?? 0)")
+                        .font(BlunrTheme.displayFont(34))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
+
+                    if let senderProfile = intent.senderProfile {
+                        PremiumBadge(status: senderProfile.subscriptionStatus)
+                    }
+                }
+
+                Text(intent.senderProfile?.displayLocation ?? "")
+                    .font(BlunrTheme.bodyFont(14, weight: .semibold))
+                    .foregroundStyle(Color.white.opacity(0.84))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .truncationMode(.tail)
+
+                Text(intent.senderProfile?.bio ?? "")
+                    .font(BlunrTheme.bodyFont(15))
+                    .foregroundStyle(Color.white.opacity(0.94))
+                    .lineLimit(3)
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 20)
+            .padding(.top, 40)
         }
-        .frame(height: 360)
-        .tabViewStyle(.page(indexDisplayMode: .automatic))
     }
 
     private func blockSender() async {

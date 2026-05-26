@@ -8,12 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		10AC1F732FB918CB002FEA60 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 10AC1F6F2FB915E0002FEA60 /* Supabase */; };
-		10AC20692FBBC5AB002FEA60 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 10AC20682FBBC5AB002FEA60 /* StoreKit.framework */; };
+		10B4C7292FC3B0B40036DA92 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 10B4C7282FC3B0B40036DA92 /* GoogleSignIn */; };
+		10B4C72B2FC3B0B40036DA92 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 10B4C72A2FC3B0B40036DA92 /* GoogleSignInSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		10AC1A792FB672A7002FEA60 /* blunr.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = blunr.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		10AC20682FBBC5AB002FEA60 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -29,8 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				10B4C72B2FC3B0B40036DA92 /* GoogleSignInSwift in Frameworks */,
 				10AC1F732FB918CB002FEA60 /* Supabase in Frameworks */,
-				10AC20692FBBC5AB002FEA60 /* StoreKit.framework in Frameworks */,
+				10B4C7292FC3B0B40036DA92 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,7 +58,6 @@
 		10AC20672FBBC5AB002FEA60 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				10AC20682FBBC5AB002FEA60 /* StoreKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -83,6 +83,8 @@
 			name = blunr;
 			packageProductDependencies = (
 				10AC1F6F2FB915E0002FEA60 /* Supabase */,
+				10B4C7282FC3B0B40036DA92 /* GoogleSignIn */,
+				10B4C72A2FC3B0B40036DA92 /* GoogleSignInSwift */,
 			);
 			productName = blunr;
 			productReference = 10AC1A792FB672A7002FEA60 /* blunr.app */;
@@ -120,6 +122,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				10AC1F6E2FB915E0002FEA60 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				10B4C7272FC3B0B40036DA92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10AC1A7A2FB672A7002FEA60 /* Products */;
@@ -278,19 +281,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BLUNR_API_BASE_URL = "";
+				BLUNR_GOOGLE_IOS_CLIENT_ID = "472591653948-97rgp4ejdrh2e6ism3hmnnvgs4eq72os.apps.googleusercontent.com";
+				BLUNR_GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.472591653948-97rgp4ejdrh2e6ism3hmnnvgs4eq72os";
+				BLUNR_GOOGLE_SERVER_CLIENT_ID = "472591653948-bdugls4dqujlk5n16plel8o2rguhql4i.apps.googleusercontent.com";
+				BLUNR_SUPABASE_ANON_KEY = "";
+				BLUNR_SUPABASE_URL = "";
 				CODE_SIGN_ENTITLEMENTS = blunr/Blunr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8H558JS8SM;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Blunr-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -314,19 +317,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BLUNR_API_BASE_URL = "";
+				BLUNR_GOOGLE_IOS_CLIENT_ID = "472591653948-97rgp4ejdrh2e6ism3hmnnvgs4eq72os.apps.googleusercontent.com";
+				BLUNR_GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.472591653948-97rgp4ejdrh2e6ism3hmnnvgs4eq72os";
+				BLUNR_GOOGLE_SERVER_CLIENT_ID = "472591653948-bdugls4dqujlk5n16plel8o2rguhql4i.apps.googleusercontent.com";
+				BLUNR_SUPABASE_ANON_KEY = "";
+				BLUNR_SUPABASE_URL = "";
 				CODE_SIGN_ENTITLEMENTS = blunr/Blunr.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8H558JS8SM;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Blunr-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -377,6 +380,14 @@
 				minimumVersion = 2.5.1;
 			};
 		};
+		10B4C7272FC3B0B40036DA92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -384,6 +395,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 10AC1F6E2FB915E0002FEA60 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		10B4C7282FC3B0B40036DA92 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10B4C7272FC3B0B40036DA92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		10B4C72A2FC3B0B40036DA92 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10B4C7272FC3B0B40036DA92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

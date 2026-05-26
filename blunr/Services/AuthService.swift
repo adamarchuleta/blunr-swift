@@ -1,4 +1,5 @@
 import Foundation
+import GoogleSignIn
 import Supabase
 
 protocol AuthServicing {
@@ -10,6 +11,12 @@ protocol AuthServicing {
         email: String?,
         fullName: PersonNameComponents?,
         identityToken: String
+    ) async throws -> SessionEnvelope
+    func signInWithGoogle(
+        email: String?,
+        fullName: String?,
+        identityToken: String,
+        accessToken: String?
     ) async throws -> SessionEnvelope
     func signInAsGuest() async throws -> SessionEnvelope
     func signOut()
@@ -62,6 +69,9 @@ struct NetworkAuthService: AuthServicing {
         }
         if method == .email {
             throw BackendError.server("Use the email and password form to continue.")
+        }
+        if method == .google {
+            throw BackendError.server("Use the Google sign-in button to continue.")
         }
 
         throw BackendError.server("This sign-in method is currently unavailable.")
@@ -120,6 +130,47 @@ struct NetworkAuthService: AuthServicing {
         return try await restoreRemoteSession(using: supabaseSession)
     }
 
+    func signInWithGoogle(
+        email: String?,
+        fullName: String?,
+        identityToken: String,
+        accessToken: String?
+    ) async throws -> SessionEnvelope {
+        await SupabaseService.resetLocalSession()
+        SessionStore.clear()
+
+        let normalizedEmail = email?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let displayName = fullName?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let supabaseSession = try await SupabaseService.client.auth.signInWithIdToken(
+            credentials: .init(
+                provider: .google,
+                idToken: identityToken,
+                accessToken: accessToken
+            )
+        )
+
+        if let displayName, !displayName.isEmpty {
+            _ = try? await SupabaseService.client.auth.update(
+                user: UserAttributes(
+                    data: [
+                        "full_name": .string(displayName)
+                    ]
+                )
+            )
+        } else if let fallbackName = derivedDisplayName(email: normalizedEmail, fullName: nil), !fallbackName.isEmpty {
+            _ = try? await SupabaseService.client.auth.update(
+                user: UserAttributes(
+                    data: [
+                        "full_name": .string(fallbackName)
+                    ]
+                )
+            )
+        }
+
+        return try await restoreRemoteSession(using: supabaseSession)
+    }
+
     func signInAsGuest() async throws -> SessionEnvelope {
         await SupabaseService.resetLocalSession()
         SessionStore.clear()
@@ -129,6 +180,9 @@ struct NetworkAuthService: AuthServicing {
 
     func signOut() {
         Task {
+            await MainActor.run {
+                GIDSignIn.sharedInstance.signOut()
+            }
             await SupabaseService.signOut()
         }
         SessionStore.clear()
@@ -156,6 +210,8 @@ struct NetworkAuthService: AuthServicing {
 
         if user.isAnonymous {
             method = .guest
+        } else if provider == "google" {
+            method = .google
         } else if provider == "apple" {
             method = .apple
         } else if provider == "email" || user.email != nil {

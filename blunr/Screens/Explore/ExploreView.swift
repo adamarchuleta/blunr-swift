@@ -31,6 +31,9 @@ struct ExploreView: View {
                                 Text(verbatim: city.displayName)
                                     .font(BlunrTheme.bodyFont(14, weight: .semibold))
                                     .foregroundStyle(BlunrTheme.textPrimary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                    .truncationMode(.tail)
                             }
                         }
 
@@ -158,10 +161,14 @@ private struct ExploreProfileCard: View {
                 )
 
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .center, spacing: 10) {
+                HStack(alignment: .top, spacing: 10) {
                     Text("\(profile.firstNameOrFallback), \(profile.age)")
                         .font(BlunrTheme.displayFont(24))
                         .foregroundStyle(BlunrTheme.textPrimary)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.74)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
 
                     PremiumBadge(status: profile.subscriptionStatus)
                 }
@@ -169,6 +176,9 @@ private struct ExploreProfileCard: View {
                 Text(profile.displayLocation)
                     .font(BlunrTheme.bodyFont(13, weight: .medium))
                     .foregroundStyle(BlunrTheme.textMuted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .truncationMode(.tail)
 
                 if !profileSummaryTags.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {

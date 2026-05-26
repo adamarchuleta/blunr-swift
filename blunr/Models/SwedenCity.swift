@@ -81,7 +81,7 @@ enum SwedenCity: String, CaseIterable, Codable, Identifiable {
         return mapping
     }()
 
-    private static func normalizedKey(for value: String) -> String {
+    static func normalizedKey(for value: String) -> String {
         let folded = value
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "sv_SE"))

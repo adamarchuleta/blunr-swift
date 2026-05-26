@@ -19,11 +19,6 @@ struct InboxView: View {
                                 .background(Capsule().fill(BlunrTheme.primaryGradient))
                         }
 
-                        Text(L10n.Inbox.subtitle)
-                            .font(BlunrTheme.bodyFont(16))
-                            .foregroundStyle(BlunrTheme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-
                         if appState.inboxItems.isEmpty {
                             EmptyStateView(
                                 title: L10n.Inbox.emptyTitle,

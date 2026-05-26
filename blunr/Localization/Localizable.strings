@@ -13,6 +13,8 @@
 "common.loading" = "Loading";
 
 "location.selected" = "Selected city";
+"location.search.placeholder" = "Search city";
+"location.search.empty" = "No matching cities yet.";
 "location.region.central" = "Stockholm & Mälardalen";
 "location.region.west" = "West coast";
 "location.region.south" = "South Sweden";
@@ -25,6 +27,7 @@
 "cta.continue.guest" = "Continue as guest";
 "cta.continue.phone" = "Continue with phone";
 "cta.continue.email" = "Continue with email";
+"cta.continue.google" = "Continue with Google";
 "cta.continue.apple" = "Continue with Apple";
 "cta.submit" = "Submit";
 "cta.logout" = "Log out";
@@ -61,6 +64,7 @@
 "auth.title" = "Welcome to Blunr";
 "auth.subtitle" = "Choose how you want to continue.";
 "auth.terms" = "By continuing, you agree to our Terms and Privacy Policy.";
+"auth.or.divider" = "or";
 "auth.email.fallback" = "or continue with email";
 "auth.testing.title" = "Local testing";
 "auth.testing.body" = "Jump straight into a seeded member account without typing credentials.";
@@ -382,6 +386,12 @@
 "matches.conversation.empty.body" = "Start with something specific. A strong opening makes the match feel intentional.";
 "matches.composer.placeholder" = "Write a message";
 "matches.send" = "Send";
+"matches.attachment.image.ready" = "Photo ready to send";
+"matches.attachment.video.ready" = "Video ready to send";
+"matches.attachment.tap.remove" = "Tap X to remove it";
+"matches.attachment.video.play" = "Play video";
+"matches.attachment.image.sent" = "Sent a photo";
+"matches.attachment.video.sent" = "Sent a video";
 "matches.preview.empty" = "No messages yet. Open the conversation when the timing feels right.";
 "matches.actions.title" = "Conversation options";
 

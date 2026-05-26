@@ -13,6 +13,8 @@
 "common.loading" = "Laddar";
 
 "location.selected" = "Vald stad";
+"location.search.placeholder" = "Sök stad";
+"location.search.empty" = "Inga matchande städer ännu.";
 "location.region.central" = "Stockholm & Mälardalen";
 "location.region.west" = "Västkusten";
 "location.region.south" = "Södra Sverige";
@@ -25,6 +27,7 @@
 "cta.continue.guest" = "Fortsätt som gäst";
 "cta.continue.phone" = "Fortsätt med telefon";
 "cta.continue.email" = "Fortsätt med e-post";
+"cta.continue.google" = "Fortsätt med Google";
 "cta.continue.apple" = "Fortsätt med Apple";
 "cta.submit" = "Skicka";
 "cta.logout" = "Logga ut";
@@ -61,6 +64,7 @@
 "auth.title" = "Välkommen till Blunr";
 "auth.subtitle" = "Välj hur du vill fortsätta.";
 "auth.terms" = "Genom att fortsätta godkänner du våra villkor och vår integritetspolicy.";
+"auth.or.divider" = "eller";
 "auth.email.fallback" = "eller fortsätt med e-post";
 "auth.testing.title" = "Lokal testning";
 "auth.testing.body" = "Gå direkt in i ett förifyllt medlemskonto utan att skriva in några uppgifter.";
@@ -382,6 +386,12 @@
 "matches.conversation.empty.body" = "Börja med något specifikt. En stark öppning gör matchningen mer avsiktlig.";
 "matches.composer.placeholder" = "Skriv ett meddelande";
 "matches.send" = "Skicka";
+"matches.attachment.image.ready" = "Bild redo att skicka";
+"matches.attachment.video.ready" = "Video redo att skicka";
+"matches.attachment.tap.remove" = "Tryck på X för att ta bort";
+"matches.attachment.video.play" = "Spela video";
+"matches.attachment.image.sent" = "Skickade en bild";
+"matches.attachment.video.sent" = "Skickade en video";
 "matches.preview.empty" = "Inga meddelanden än. Öppna konversationen när tajmingen känns rätt.";
 "matches.actions.title" = "Samtalsalternativ";
 

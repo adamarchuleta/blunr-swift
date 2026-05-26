@@ -51,21 +51,6 @@ struct OnboardingFlowView: View {
 
                         Spacer()
 
-                        if !showCompletion {
-                            Button {
-                                applyDemoProfile()
-                            } label: {
-                                Text(L10n.CTA.fillDemoProfile)
-                                    .font(BlunrTheme.bodyFont(12, weight: .semibold))
-                                    .foregroundStyle(BlunrTheme.blush)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(Capsule().fill(Color.white.opacity(0.05)))
-                                    .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 1))
-                            }
-                            .buttonStyle(.plain)
-                        }
-
                         Label {
                             Text(L10n.Onboarding.autosaved)
                                 .font(BlunrTheme.bodyFont(12, weight: .medium))
@@ -108,7 +93,9 @@ struct OnboardingFlowView: View {
                 .padding(24)
                 .padding(.bottom, 24)
             }
+            .interactiveKeyboardDismissal()
         }
+        .dismissKeyboardOnBackgroundTap()
         .onAppear {
             guard !didLoadDraft else { return }
             restoreDraft()
@@ -316,11 +303,11 @@ struct OnboardingFlowView: View {
     }
 
     private var interestsNote: L10nKey {
-        answers.interests.isEmpty ? L10n.Onboarding.Hint.interestsNeutral : (answers.isInterestsValid ? L10n.Onboarding.Hint.interestsValid : L10n.Onboarding.Hint.interestsInvalid)
+        answers.interestCount == 0 ? L10n.Onboarding.Hint.interestsNeutral : (answers.isInterestsValid ? L10n.Onboarding.Hint.interestsValid : L10n.Onboarding.Hint.interestsInvalid)
     }
 
     private var interestsTone: ValidationTone {
-        if answers.interests.isEmpty { return .neutral }
+        if answers.interestCount == 0 { return .neutral }
         return answers.isInterestsValid ? .success : .warning
     }
 
@@ -348,14 +335,6 @@ struct OnboardingFlowView: View {
     private var bioTone: ValidationTone {
         if answers.trimmedBio.isEmpty { return .neutral }
         return answers.isBioValid ? .success : .warning
-    }
-
-    private func applyDemoProfile() {
-        withAnimation(.spring(response: 0.42, dampingFraction: 0.9)) {
-            answers = MockData.demoOnboardingAnswers.normalized()
-            currentStep = totalSteps - 1
-        }
-        Haptics.success()
     }
 }
 

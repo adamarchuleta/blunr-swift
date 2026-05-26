@@ -120,6 +120,14 @@ struct MatchesPlaceholderView: View {
         if !message.isEmpty {
             return message
         }
+        if let mediaKind = match.lastMessageMediaKind {
+            switch mediaKind {
+            case .image:
+                return L10n.Matches.attachmentImageSent.localized
+            case .video:
+                return L10n.Matches.attachmentVideoSent.localized
+            }
+        }
         return L10n.Matches.noMessagesPreview.localized
     }
 

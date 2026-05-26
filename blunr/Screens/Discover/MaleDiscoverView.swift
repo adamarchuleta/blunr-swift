@@ -31,6 +31,9 @@ struct MaleDiscoverView: View {
                                 Text(verbatim: city.displayName)
                                     .font(BlunrTheme.bodyFont(14, weight: .semibold))
                                     .foregroundStyle(BlunrTheme.textPrimary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                    .truncationMode(.tail)
                             }
                         }
 
@@ -90,20 +93,72 @@ struct MaleDiscoverView: View {
         }
     }
 
-    private func candidateHero(_ profile: UserProfile) -> some View {
-        TabView {
-            if profile.photoItems.isEmpty {
-                PhotoPickerTile(photo: nil) {}
-                    .frame(height: 320)
-            } else {
-                ForEach(profile.photoItems) { photo in
-                    PhotoPickerTile(photo: photo) {}
-                        .frame(height: 320)
+    private func candidateHero(_ profile: UserProfile, reasons: [L10nKey]) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            TabView {
+                if profile.photoItems.isEmpty {
+                    PhotoPickerTile(photo: nil, height: 438)
+                } else {
+                    ForEach(profile.photoItems) { photo in
+                        PhotoPickerTile(photo: photo, height: 438)
+                    }
                 }
             }
+            .frame(height: 438)
+            .tabViewStyle(.page(indexDisplayMode: .automatic))
+
+            LinearGradient(
+                colors: [
+                    Color.black.opacity(0),
+                    Color.black.opacity(0.12),
+                    Color.black.opacity(0.58),
+                    Color.black.opacity(0.78)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .allowsHitTesting(false)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 10) {
+                    Text("\(profile.firstNameOrFallback), \(profile.age)")
+                        .font(BlunrTheme.displayFont(30))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
+
+                    PremiumBadge(status: profile.subscriptionStatus)
+                }
+
+                Text(profile.displayLocation)
+                    .font(BlunrTheme.bodyFont(14, weight: .semibold))
+                    .foregroundStyle(Color.white.opacity(0.84))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .truncationMode(.tail)
+
+                if !reasons.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(Array(reasons.enumerated()), id: \.offset) { item in
+                                DiscoveryReasonPill(title: item.element)
+                            }
+                        }
+                    }
+                }
+
+                Text(profile.bio)
+                    .font(BlunrTheme.bodyFont(15))
+                    .foregroundStyle(Color.white.opacity(0.94))
+                    .lineLimit(3)
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 20)
+            .padding(.top, 36)
         }
-        .frame(height: 320)
-        .tabViewStyle(.page(indexDisplayMode: .automatic))
     }
 
     private func candidateCard(_ candidate: UserProfile) -> some View {
@@ -114,38 +169,8 @@ struct MaleDiscoverView: View {
                 ProfileDetailView(profile: candidate)
             } label: {
                 GlassCard(padding: 14) {
-                    VStack(alignment: .leading, spacing: 14) {
-                        candidateHero(candidate)
-
-                        VStack(alignment: .leading, spacing: 10) {
-                            HStack(alignment: .center, spacing: 10) {
-                                Text("\(candidate.firstNameOrFallback), \(candidate.age)")
-                                    .font(BlunrTheme.displayFont(28))
-                                    .foregroundStyle(BlunrTheme.textPrimary)
-
-                                PremiumBadge(status: candidate.subscriptionStatus)
-                            }
-
-                            Text(candidate.displayLocation)
-                                .font(BlunrTheme.bodyFont(14, weight: .medium))
-                                .foregroundStyle(BlunrTheme.textMuted)
-
-                            if !reasons.isEmpty {
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 8) {
-                                        ForEach(Array(reasons.enumerated()), id: \.offset) { item in
-                                            DiscoveryReasonPill(title: item.element)
-                                        }
-                                    }
-                                }
-                            }
-
-                            Text(candidate.bio)
-                                .font(BlunrTheme.bodyFont(15))
-                                .foregroundStyle(BlunrTheme.textSecondary)
-                                .lineLimit(3)
-                        }
-
+                    VStack(alignment: .leading, spacing: 10) {
+                        candidateHero(candidate, reasons: reasons)
                         HStack {
                             Spacer()
                             Image(systemName: "arrow.right")

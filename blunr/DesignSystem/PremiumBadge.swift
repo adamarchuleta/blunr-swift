@@ -11,10 +11,13 @@ struct PremiumBadge: View {
 
                 Text(L10n.statusPremium)
                     .font(BlunrTheme.bodyFont(12, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .foregroundStyle(Color.white)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            .fixedSize(horizontal: true, vertical: false)
             .background(
                 Capsule(style: .continuous)
                     .fill(

@@ -70,7 +70,7 @@ struct OnboardingAnswer: Equatable, Codable {
     }
 
     var isInterestsValid: Bool {
-        interests.count >= 3
+        interestCount >= 3
     }
 
     var isProfileDetailsValid: Bool {
@@ -104,7 +104,7 @@ struct OnboardingAnswer: Equatable, Codable {
     }
 
     var interestCount: Int {
-        interests.count
+        interests.count + favoriteSports.count + (favoriteMusicGenre == .unspecified ? 0 : 1)
     }
 
     func normalized() -> OnboardingAnswer {

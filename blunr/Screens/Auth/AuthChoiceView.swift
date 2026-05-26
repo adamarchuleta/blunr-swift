@@ -74,12 +74,22 @@ struct AuthChoiceView: View {
                             )
                             .disabled(appState.isBusy)
 
+                            Button {
+                                Task {
+                                    await appState.authenticateWithGoogle()
+                                }
+                            } label: {
+                                googleButtonLabel
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(appState.isBusy)
+
                             HStack(spacing: 12) {
                                 Rectangle()
                                     .fill(Color.white.opacity(0.08))
                                     .frame(height: 1)
 
-                                Text(L10n.Auth.emailFallback)
+                                Text(L10n.Auth.orDivider)
                                     .font(BlunrTheme.bodyFont(13, weight: .medium))
                                     .foregroundStyle(BlunrTheme.textMuted)
 
@@ -99,10 +109,7 @@ struct AuthChoiceView: View {
                         }
                     }
 
-                    Text(L10n.Auth.terms)
-                        .font(BlunrTheme.bodyFont(13))
-                        .foregroundStyle(BlunrTheme.textMuted)
-                        .fixedSize(horizontal: false, vertical: true)
+                    legalNotice
 
                     Spacer()
                 }
@@ -111,6 +118,67 @@ struct AuthChoiceView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
     }
+
+    private var legalNotice: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L10n.Auth.terms)
+                .font(BlunrTheme.bodyFont(13))
+                .foregroundStyle(BlunrTheme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 16) {
+                if let termsURL = PremiumConfiguration.termsOfUseURL {
+                    Link(destination: termsURL) {
+                        Text(L10n.Premium.legalTerms)
+                            .font(BlunrTheme.bodyFont(13, weight: .semibold))
+                            .foregroundStyle(BlunrTheme.blush)
+                    }
+                }
+
+                if let privacyURL = PremiumConfiguration.privacyPolicyURL {
+                    Link(destination: privacyURL) {
+                        Text(L10n.Premium.legalPrivacy)
+                            .font(BlunrTheme.bodyFont(13, weight: .semibold))
+                            .foregroundStyle(BlunrTheme.blush)
+                    }
+                }
+            }
+        }
+    }
+
+    private var googleButtonLabel: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: 28, height: 28)
+
+                Image("GoogleGMark")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
+            }
+            .frame(width: 28)
+
+            Text(L10n.CTA.continueWithGoogle)
+                .font(BlunrTheme.bodyFont(17, weight: .semibold))
+                .foregroundStyle(Color(red: 0.18, green: 0.18, blue: 0.22))
+
+            Spacer()
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(.white)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .stroke(Color.black.opacity(0.06), lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.12), radius: 18, y: 10)
+    }
+
     private func authButtonLabel(title: L10nKey, systemImage: String) -> some View {
         HStack(spacing: 14) {
             Image(systemName: systemImage)

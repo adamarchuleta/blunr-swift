@@ -10,76 +10,79 @@ struct InterestsStepView: View {
     let noteTone: ValidationTone
     let countText: String
 
-    private let columns = [GridItem(.adaptive(minimum: 132), spacing: 10, alignment: .leading)]
+    private let columns = [GridItem(.adaptive(minimum: 118), spacing: 10, alignment: .leading)]
 
     var body: some View {
         GlassCard {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(L10n.Onboarding.Step.interestsTitle)
-                    .font(BlunrTheme.displayFont(34))
-                    .foregroundStyle(BlunrTheme.textPrimary)
+            VStack(alignment: .leading, spacing: 16) {
+                SignalConstellationHeader(
+                    title: L10n.Onboarding.Step.interestsTitle,
+                    subtitle: L10n.Onboarding.Step.interestsSubtitle,
+                    systemImage: "sparkles",
+                    metricText: countText
+                )
 
-                Text(L10n.Onboarding.Step.interestsSubtitle)
-                    .font(BlunrTheme.bodyFont(16))
-                    .foregroundStyle(BlunrTheme.textSecondary)
-
-                VStack(alignment: .leading, spacing: 12) {
-                    sectionTitle(L10n.Onboarding.Label.interests)
-
+                SignalSection(
+                    title: L10n.Onboarding.Label.interests,
+                    systemImage: "square.grid.3x3.fill",
+                    count: interests.count
+                ) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(ProfileInterest.allCases) { interest in
-                            OptionChip(title: interest.titleKey, isSelected: interests.contains(interest)) {
+                            SignalTile(title: interest.titleKey, systemImage: interest.signalIcon, isSelected: interests.contains(interest)) {
                                 toggleInterest(interest)
                             }
                         }
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 12) {
-                    sectionTitle(L10n.Onboarding.Label.favoriteSports)
-
+                SignalSection(
+                    title: L10n.Onboarding.Label.favoriteSports,
+                    systemImage: "figure.run",
+                    count: favoriteSports.count
+                ) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(FavoriteSport.allCases) { sport in
-                            OptionChip(title: sport.titleKey, isSelected: favoriteSports.contains(sport)) {
+                            SignalTile(title: sport.titleKey, systemImage: sport.signalIcon, isSelected: favoriteSports.contains(sport)) {
                                 toggleSport(sport)
                             }
                         }
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 12) {
-                    sectionTitle(L10n.Onboarding.Label.favoriteMusic)
-
+                SignalSection(
+                    title: L10n.Onboarding.Label.favoriteMusic,
+                    systemImage: "waveform",
+                    count: favoriteMusicGenre == .unspecified ? 0 : 1
+                ) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(MusicGenre.allCases.filter { $0 != .unspecified }) { genre in
-                            OptionChip(title: genre.titleKey, isSelected: favoriteMusicGenre == genre) {
+                            SignalTile(title: genre.titleKey, systemImage: genre.signalIcon, isSelected: favoriteMusicGenre == genre) {
                                 favoriteMusicGenre = favoriteMusicGenre == genre ? .unspecified : genre
                             }
                         }
                     }
                 }
 
-                BlunrTextField(
-                    title: L10n.Onboarding.Placeholder.favoriteArtist,
-                    text: $favoriteArtist,
-                    textInputAutocapitalization: .words
-                )
+                SignalInputDeck(title: L10n.Onboarding.Label.favoriteMusic, systemImage: "music.note.list") {
+                    VStack(spacing: 12) {
+                        BlunrTextField(
+                            title: L10n.Onboarding.Placeholder.favoriteArtist,
+                            text: $favoriteArtist,
+                            textInputAutocapitalization: .words
+                        )
 
-                BlunrTextField(
-                    title: L10n.Onboarding.Placeholder.favoriteBand,
-                    text: $favoriteBand,
-                    textInputAutocapitalization: .words
-                )
+                        BlunrTextField(
+                            title: L10n.Onboarding.Placeholder.favoriteBand,
+                            text: $favoriteBand,
+                            textInputAutocapitalization: .words
+                        )
+                    }
+                }
 
                 ValidationNote(text: note, tone: noteTone, trailingText: countText)
             }
         }
-    }
-
-    private func sectionTitle(_ key: L10nKey) -> some View {
-        Text(key)
-            .font(BlunrTheme.bodyFont(13, weight: .semibold))
-            .foregroundStyle(BlunrTheme.textMuted)
     }
 
     private func toggleInterest(_ interest: ProfileInterest) {

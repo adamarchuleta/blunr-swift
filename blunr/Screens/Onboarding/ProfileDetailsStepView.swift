@@ -8,45 +8,48 @@ struct ProfileDetailsStepView: View {
     let noteTone: ValidationTone
     let onSkip: () -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 132), spacing: 10, alignment: .leading)]
+    private let columns = [GridItem(.adaptive(minimum: 118), spacing: 10, alignment: .leading)]
 
     var body: some View {
         GlassCard {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(L10n.Onboarding.Step.detailsTitle)
-                    .font(BlunrTheme.displayFont(34))
-                    .foregroundStyle(BlunrTheme.textPrimary)
-
-                Text(L10n.Onboarding.Step.detailsSubtitle)
-                    .font(BlunrTheme.bodyFont(16))
-                    .foregroundStyle(BlunrTheme.textSecondary)
-
-                BlunrTextField(
-                    title: L10n.Onboarding.Placeholder.height,
-                    text: $heightCM,
-                    keyboardType: .numberPad,
-                    textInputAutocapitalization: .never
+            VStack(alignment: .leading, spacing: 16) {
+                SignalConstellationHeader(
+                    title: L10n.Onboarding.Step.detailsTitle,
+                    subtitle: L10n.Onboarding.Step.detailsSubtitle,
+                    systemImage: "person.text.rectangle.fill",
+                    metricText: nil
                 )
 
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(L10n.Onboarding.Label.education)
-                        .font(BlunrTheme.bodyFont(13, weight: .semibold))
-                        .foregroundStyle(BlunrTheme.textMuted)
+                SignalInputDeck(title: L10n.Onboarding.Step.detailsTitle, systemImage: "slider.horizontal.3") {
+                    BlunrTextField(
+                        title: L10n.Onboarding.Placeholder.height,
+                        text: $heightCM,
+                        keyboardType: .numberPad,
+                        textInputAutocapitalization: .never
+                    )
+                }
 
+                SignalSection(
+                    title: L10n.Onboarding.Label.education,
+                    systemImage: "graduationcap.fill",
+                    count: educationLevel == .unspecified ? 0 : 1
+                ) {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(EducationLevel.allCases.filter { $0 != .unspecified }) { level in
-                            OptionChip(title: level.titleKey, isSelected: educationLevel == level) {
+                            SignalTile(title: level.titleKey, systemImage: level.signalIcon, isSelected: educationLevel == level) {
                                 educationLevel = level
                             }
                         }
                     }
                 }
 
-                BlunrTextField(
-                    title: L10n.Onboarding.Placeholder.jobTitle,
-                    text: $jobTitle,
-                    textInputAutocapitalization: .words
-                )
+                SignalInputDeck(title: L10n.Onboarding.Placeholder.jobTitle, systemImage: "briefcase.fill") {
+                    BlunrTextField(
+                        title: L10n.Onboarding.Placeholder.jobTitle,
+                        text: $jobTitle,
+                        textInputAutocapitalization: .words
+                    )
+                }
 
                 ValidationNote(text: note, tone: noteTone)
 

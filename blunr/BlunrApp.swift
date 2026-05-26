@@ -1,4 +1,5 @@
 import SwiftUI
+import GoogleSignIn
 
 @main
 struct BlunrApp: App {
@@ -11,6 +12,9 @@ struct BlunrApp: App {
                 .environmentObject(appState)
                 .environmentObject(appState.subscriptionManager)
                 .environment(\.locale, appState.locale)
+                .onOpenURL { url in
+                    GIDSignIn.sharedInstance.handle(url)
+                }
         }
     }
 }

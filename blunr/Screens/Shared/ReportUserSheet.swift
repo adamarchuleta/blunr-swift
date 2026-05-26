@@ -81,6 +81,7 @@ struct ReportUserSheet: View {
                         }
 
                         PrimaryButton(title: L10n.CTA.report, isLoading: isSubmitting) {
+                            Keyboard.dismiss()
                             Task {
                                 await submit()
                             }
@@ -89,9 +90,11 @@ struct ReportUserSheet: View {
                     .padding(24)
                     .padding(.bottom, 32)
                 }
+                .interactiveKeyboardDismissal()
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .dismissKeyboardOnBackgroundTap()
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }

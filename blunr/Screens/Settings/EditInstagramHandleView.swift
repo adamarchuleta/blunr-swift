@@ -29,6 +29,7 @@ struct EditInstagramHandleView: View {
                     isDisabled: handle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                     isLoading: appState.isBusy
                 ) {
+                    Keyboard.dismiss()
                     Task {
                         await appState.updateInstagramHandle(handle)
                         dismiss()
@@ -39,6 +40,7 @@ struct EditInstagramHandleView: View {
             }
             .padding(24)
         }
+        .dismissKeyboardOnBackgroundTap()
         .onAppear {
             handle = appState.profile.instagramHandle
         }

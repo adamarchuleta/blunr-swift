@@ -74,6 +74,7 @@ struct EmailLoginView: View {
                     isDisabled: !canSubmit,
                     isLoading: appState.isBusy
                 ) {
+                    Keyboard.dismiss()
                     Task {
                         await appState.authenticateWithEmail(
                             email: email,
@@ -87,6 +88,7 @@ struct EmailLoginView: View {
             }
             .padding(24)
         }
+        .dismissKeyboardOnBackgroundTap()
     }
 
     private var canSubmit: Bool {

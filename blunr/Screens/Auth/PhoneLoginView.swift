@@ -37,6 +37,7 @@ struct PhoneLoginView: View {
                     isDisabled: phoneNumber.trimmingCharacters(in: .whitespacesAndNewlines).count < 7,
                     isLoading: appState.isBusy
                 ) {
+                    Keyboard.dismiss()
                     Task {
                         await appState.authenticate(using: .phone, identifier: phoneNumber)
                     }
@@ -46,6 +47,7 @@ struct PhoneLoginView: View {
             }
             .padding(24)
         }
+        .dismissKeyboardOnBackgroundTap()
     }
 }
 

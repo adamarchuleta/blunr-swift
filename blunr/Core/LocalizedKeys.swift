@@ -19,6 +19,8 @@ enum L10n {
 
     enum Location {
         static let selected: L10nKey = "location.selected"
+        static let searchPlaceholder: L10nKey = "location.search.placeholder"
+        static let searchEmpty: L10nKey = "location.search.empty"
         static let regionCentral: L10nKey = "location.region.central"
         static let regionWest: L10nKey = "location.region.west"
         static let regionSouth: L10nKey = "location.region.south"
@@ -33,6 +35,7 @@ enum L10n {
         static let continueAsGuest: L10nKey = "cta.continue.guest"
         static let continueWithPhone: L10nKey = "cta.continue.phone"
         static let continueWithEmail: L10nKey = "cta.continue.email"
+        static let continueWithGoogle: L10nKey = "cta.continue.google"
         static let continueWithApple: L10nKey = "cta.continue.apple"
         static let submit: L10nKey = "cta.submit"
         static let logout: L10nKey = "cta.logout"
@@ -73,6 +76,7 @@ enum L10n {
         static let title: L10nKey = "auth.title"
         static let subtitle: L10nKey = "auth.subtitle"
         static let terms: L10nKey = "auth.terms"
+        static let orDivider: L10nKey = "auth.or.divider"
         static let emailFallback: L10nKey = "auth.email.fallback"
         static let testingTitle: L10nKey = "auth.testing.title"
         static let testingBody: L10nKey = "auth.testing.body"
@@ -381,6 +385,12 @@ enum L10n {
         static let send: L10nKey = "matches.send"
         static let noMessagesPreview: L10nKey = "matches.preview.empty"
         static let actionsTitle: L10nKey = "matches.actions.title"
+        static let attachmentImageReady: L10nKey = "matches.attachment.image.ready"
+        static let attachmentVideoReady: L10nKey = "matches.attachment.video.ready"
+        static let attachmentTapRemove: L10nKey = "matches.attachment.tap.remove"
+        static let attachmentVideoPlay: L10nKey = "matches.attachment.video.play"
+        static let attachmentImageSent: L10nKey = "matches.attachment.image.sent"
+        static let attachmentVideoSent: L10nKey = "matches.attachment.video.sent"
     }
 
     enum Delivery {

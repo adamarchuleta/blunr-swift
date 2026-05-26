@@ -102,6 +102,9 @@ struct ProfilePreviewView: View {
 
                                 HStack {
                                     Text(appState.profile.location.isEmpty ? MockData.previewProfile.displayLocation : appState.profile.displayLocation)
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.8)
+                                        .truncationMode(.tail)
                                     Spacer()
                                     StatusBadge(status: appState.profile.reviewStatus)
                                 }
@@ -124,32 +127,56 @@ struct ProfilePreviewView: View {
         let name = effectiveProfile.displayName
         let age = effectiveProfile.age
 
-        return VStack(alignment: .leading, spacing: 12) {
+        return ZStack(alignment: .bottomLeading) {
             TabView {
                 ForEach(photos) { photo in
-                    PhotoPickerTile(photo: photo) {}
-                        .frame(height: 360)
+                    PhotoPickerTile(photo: photo, height: 488)
                         .padding(.horizontal, 2)
                 }
             }
-            .frame(height: 360)
+            .frame(height: 488)
             .tabViewStyle(.page(indexDisplayMode: .automatic))
 
-            HStack(alignment: .center) {
+            LinearGradient(
+                colors: [
+                    Color.black.opacity(0),
+                    Color.black.opacity(0.1),
+                    Color.black.opacity(0.5),
+                    Color.black.opacity(0.76)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .padding(.horizontal, 2)
+            .allowsHitTesting(false)
+
+            HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(name), \(age)")
-                        .font(BlunrTheme.displayFont(30))
-                        .foregroundStyle(BlunrTheme.textPrimary)
+                        .font(BlunrTheme.displayFont(32))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .fixedSize(horizontal: false, vertical: true)
 
-                    Text(effectiveProfile.instagramHandle)
-                        .font(BlunrTheme.bodyFont(15))
-                        .foregroundStyle(BlunrTheme.textSecondary)
+                    if !effectiveProfile.instagramHandle.isEmpty {
+                        Text(effectiveProfile.instagramHandle)
+                            .font(BlunrTheme.bodyFont(15))
+                            .foregroundStyle(Color.white.opacity(0.82))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .truncationMode(.middle)
+                    }
                 }
 
                 Spacer()
 
                 PremiumBadge(status: effectiveProfile.subscriptionStatus)
             }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 22)
+            .padding(.top, 40)
         }
     }
 

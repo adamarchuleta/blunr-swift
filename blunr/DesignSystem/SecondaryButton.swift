@@ -8,6 +8,7 @@ struct SecondaryButton: View {
 
     var body: some View {
         Button {
+            Keyboard.dismiss()
             Haptics.tap()
             action()
         } label: {

@@ -18,6 +18,7 @@ enum AppRoute {
 enum AuthMethod: String {
     case phone
     case email
+    case google
     case apple
     case guest
 
@@ -279,6 +280,33 @@ final class AppState: ObservableObject {
             authErrorMessage = error.localizedDescription
             Haptics.warning()
         }
+    }
+
+    func authenticateWithGoogle() async {
+        isBusy = true
+        authErrorMessage = nil
+        authInfoMessage = nil
+
+        do {
+            let identity = try await GoogleSignInCoordinator().signIn()
+            let envelope = try await authService.signInWithGoogle(
+                email: identity.email,
+                fullName: identity.fullName,
+                identityToken: identity.idToken,
+                accessToken: identity.accessToken
+            )
+            applySession(envelope)
+            await reconcileSubscriptionStatus(subscriptionManager.activeStatus)
+            Haptics.success()
+            if route == .home {
+                await refreshHomeData()
+            }
+        } catch {
+            authErrorMessage = error.localizedDescription
+            Haptics.warning()
+        }
+
+        isBusy = false
     }
 
     func continueAsGuest() async {

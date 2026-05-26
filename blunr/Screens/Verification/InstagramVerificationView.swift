@@ -42,6 +42,7 @@ struct InstagramVerificationView: View {
                 }
 
                 PrimaryButton(title: L10n.CTA.submit, isLoading: appState.isBusy) {
+                    Keyboard.dismiss()
                     Task {
                         await submit()
                     }
@@ -58,6 +59,7 @@ struct InstagramVerificationView: View {
             }
             .padding(24)
         }
+        .dismissKeyboardOnBackgroundTap()
     }
 
     private func submit() async {
